@@ -90,7 +90,7 @@ The `page` option is still accepted for backward compatibility but is ignored.
 ## Features
 
 - Simple and intuitive PHP interface to all DexPaprika API endpoints
-- Access data from 36 blockchain networks
+- Access data from 35 blockchain networks
 - Query information about DEXes, liquidity pools, and tokens
 - Get detailed price information, trading volume, and transactions
 - **Filter pools and tokens** by volume, liquidity, FDV, transactions, and creation date
@@ -352,7 +352,7 @@ $ohlcvData = $client->pools->getPoolOHLCV('ethereum', '0x88e6a0c2ddd26feeb64f039
     ]
 );
 
-// Get transactions for a pool
+// Get transactions for a pool. Needs a Dev or Pro plan; keyless and free keys get 403 plan_required.
 $transactions = $client->pools->getPoolTransactions('ethereum', '0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640', ['limit' => 20]);
 
 // Only the last hour of transactions
