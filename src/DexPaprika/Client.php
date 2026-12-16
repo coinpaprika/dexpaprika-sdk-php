@@ -75,7 +75,7 @@ class Client
     /**
      * SDK version
      */
-    public const VERSION = '1.13.4';
+    public const VERSION = '1.13.5';
 
     /**
      * Create a new DexPaprika client

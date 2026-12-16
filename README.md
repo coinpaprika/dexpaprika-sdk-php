@@ -29,7 +29,7 @@ foreach ($pools['results'] as $pool) {
 }
 
 // Page with the cursor. Paging past the first page needs an API key (a free
-// key pages without limit), configured before the client that uses it:
+// key reads 5 pages per search), configured before the client that uses it:
 // https://console.dexpaprika.com
 $config = (new Config())->setApiKey(getenv('DEXPAPRIKA_API_KEY'));
 $client = new Client(null, null, false, $config);
@@ -75,7 +75,7 @@ $page['has_next_page'];  // bool
 $page['next_cursor'];    // string|null
 
 // Fetch the next page with the cursor. Paging past the first page needs an
-// API key (a free key pages without limit), configured before the client
+// API key (a free key reads 5 pages per search), configured before the client
 // that uses it: https://console.dexpaprika.com
 $config = (new Config())->setApiKey(getenv('DEXPAPRIKA_API_KEY'));
 $client = new Client(null, null, false, $config);
@@ -160,7 +160,8 @@ below is optional.
 (`getNetworkPools()`, `getDexPools()`, `getTokenPools()`, `filterPools()`,
 `filterTokens()`, `getTopTokens()`) serve the first page keyless, limit and
 all. Asking for a second page (passing `cursor`) without a key gets a `403`
-from the API. Any key, a free one included, pages without limit. Register at
+from the API. A free key reads 5 pages per search; Dev, Pro and Enterprise
+read every page. Register at
 https://console.dexpaprika.com.
 
 A free key raises the monthly credit allowance. It does **not** raise the
