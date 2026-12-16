@@ -145,17 +145,22 @@ class Paginator
      * behaviour). On the cursor-paginated search endpoints (pools/search,
      * tokens/search, and the network-scoped methods backed by them, such as
      * getNetworkPools(), getDexPools() and getTokenPools()), paging past the
-     * first page needs an API key; a free key pages without limit. Called
+     * first page needs an API key; a free key reads 5 pages per search. Called
      * keyless, this method gets the API's 403 as soon as it asks for a second
      * page, the same way getNextPage() would, and does not catch it: it
      * propagates to the caller like any other request failure. Set a key
      * before calling this for more than one page. Get a free one at
      * https://console.dexpaprika.com.
      *
+     * On a free key, pass $maxPages = 5 or less for those endpoints. The sixth
+     * page gets a 403 with required tier "dev", which is thrown too, and the
+     * pages already read are not returned (a $callback still receives each one).
+     * Dev, Pro and Enterprise read every page.
+     *
      * @param int $maxPages Maximum number of pages to fetch (0 for all pages)
      * @param callable|null $callback Optional callback function to process each page
      * @return array<int, array<string, mixed>> All results
-     * @throws DexPaprikaApiException If the API request fails, including the keyless 403 past the first page
+     * @throws DexPaprikaApiException If the API request fails, including the 403 past the plan's last page
      */
     public function getAllResults(int $maxPages = 0, ?callable $callback = null): array
     {

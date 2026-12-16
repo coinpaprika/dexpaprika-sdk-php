@@ -13,8 +13,8 @@ $config->setTimeout(30)     // 30 second request timeout
        ->setMaxRetries(3);  // retry transient failures three times
 
 // The pagination example below walks the cursor-paginated pools/search
-// endpoint past its first page, which needs an API key; a free key pages
-// without limit. Set DEXPAPRIKA_API_KEY in the environment to supply one, or
+// endpoint past its first page, which needs an API key; a free key reads
+// 5 pages per search. Set DEXPAPRIKA_API_KEY in the environment to supply one, or
 // get a free key at https://console.dexpaprika.com.
 $apiKey = getenv(Config::API_KEY_ENV_VAR);
 if ($apiKey !== false) {

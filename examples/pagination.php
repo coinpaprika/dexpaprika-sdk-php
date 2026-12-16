@@ -18,8 +18,8 @@ use DexPaprika\Exception\DexPaprikaApiException;
  */
 
 // Every pagination example below walks a cursor-paginated search endpoint.
-// Paging past the first page needs an API key; a free key pages without
-// limit. Set DEXPAPRIKA_API_KEY in the environment to supply one, or get a
+// Paging past the first page needs an API key; a free key reads 5 pages
+// per search. Set DEXPAPRIKA_API_KEY in the environment to supply one, or get a
 // free key at https://console.dexpaprika.com. Without a key, the second page
 // in each example throws once the API's keyless-paging 403 lands.
 $config = new Config();

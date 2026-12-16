@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.5] - 2026-12-16
+
+### Changed
+- Documentation only: the README, examples and `Paginator` docblock state the new page limit. Since 16 December 2026 a free key reads the first 5 pages of a pool or token search, and page 6 answers `403` with `plan_required`, `required_tier` `dev`. Dev, Pro and Enterprise read every page; without a key you get the first page. On a free key, call `Paginator::getAllResults()` with `$maxPages` of 5 or less on these endpoints, because page 6 throws.
+- A cursor now works for one hour and only with the parameters that issued it. Keep the filters, the sort and `limit` the same from page to page, or the API answers `400` `invalid cursor`.
+
 ## [1.13.4] - 2026-11-23
 
 ### Changed
